@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ecommerce Listing"
+  short_description: "Turn product facts into listing drafts and photo briefs"
+  default_prompt: "Use $ecom-listing to turn my product notes into a localized listing, image briefs, and a list of claims to check."

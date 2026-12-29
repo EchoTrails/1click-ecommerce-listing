@@ -1,0 +1,6 @@
+# Private product briefs and local exports
+/local/
+.env
+.env.*
+.DS_Store
+Thumbs.db

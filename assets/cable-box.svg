@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="418" viewBox="0 0 1200 418" role="img" aria-labelledby="title desc">
+  <title id="title">Cable organizer: size is not a fit guarantee</title>
+  <desc id="desc">An ivory box measures 30 cm on the outside. Its internal clearance and ability to fit a particular power strip have not been established.</desc>
+  <defs>
+    <pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#206160" opacity=".17"/></pattern>
+    <linearGradient id="front" x2=".18" y2="1"><stop stop-color="#ede5d4"/><stop offset="1" stop-color="#fffaf0"/></linearGradient>
+    <linearGradient id="side" x2=".94" y2=".1"><stop stop-color="#c5c4b2"/><stop offset="1" stop-color="#e6decd"/></linearGradient>
+    <linearGradient id="top" x2=".6" y2="1"><stop stop-color="#fffef9"/><stop offset="1" stop-color="#f8f3e6"/></linearGradient>
+  </defs>
+  <rect width="1200" height="418" rx="19" fill="#ecf3ef"/>
+  <rect width="595" height="418" rx="19" fill="url(#dots)"/>
+  <path d="M594 0H1181Q1200 0 1200 19V399Q1200 418 1181 418H594Z" fill="#103a3a"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="36" y="43" font-size="15" font-weight="bold" fill="#275854" letter-spacing="2">FIG. 01　/　CB-30-IV</text>
+    <path d="M89 258L206 193 553 270Q570 275 553 285L436 351Q428 355 410 351L89 273Z" fill="#104b43" opacity=".13"/>
+    <g fill="none" stroke="#254b46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M77 144L408 219 408 318Q408 338 387 332L95 264Q77 260 77 241Z" fill="url(#front)"/>
+      <path d="M399 218L519 151V258Q519 270 506 277L415 329Q407 334 399 333Z" fill="url(#side)"/>
+      <path d="M399 221V333" stroke="#d1cdbd" stroke-width="3"/>
+      <path d="M438 188V250C438 283 478 264 478 230V165Z" fill="#294d48"/>
+      <path d="M447 188V244C447 262 460 261 469 251" stroke="#8b9485" stroke-width="4"/>
+      <path d="M73 135Q70 147 80 151L391 225Q404 228 415 223L513 166Q525 159 522 146L194 77Z" fill="#1b4540"/>
+      <path d="M70 133V144Q70 149 83 152L389 224Q403 228 415 221L518 163Q526 158 526 150V145L197 72Z" fill="#e7e0d0"/>
+      <path d="M79 123L178 67Q187 61 202 65L513 137Q536 142 519 153L417 210Q405 217 388 213L82 141Q59 136 79 123Z" fill="url(#top)"/>
+      <path d="M96 130L191 76 496 146" stroke="#fff" stroke-width="6"/>
+      <g stroke="#137368" stroke-width="2">
+        <path d="M76 274V311M401 344V389" stroke-dasharray="4 5"/>
+        <path d="M77 296L158 315M310 351L400 372M88 292L77 296 85 305M392 363L400 372 389 376"/>
+      </g>
+    </g>
+    <text x="234" y="343" transform="rotate(13.2 234 343)" text-anchor="middle" fill="#11685f" font-size="29" font-weight="bold">30 cm</text>
+    <g transform="translate(643 0)">
+      <path d="M0 50H29" stroke="#b0ead6" stroke-width="3"/>
+      <text x="44" y="56" font-size="16" fill="#b0ead6" font-weight="bold" letter-spacing="2.5">LISTING REVIEW</text>
+      <text y="125" font-size="49" fill="#fffdf5" font-weight="bold" letter-spacing="-1.6">What fits inside?</text>
+      <path d="M0 157H503M0 267H503" stroke="#47716b"/>
+      <circle cx="18" cy="212" r="18" fill="#b5f4cb"/>
+      <path d="M10 212L16 218 26 206" stroke="#10483d" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="54" y="199" font-size="15" font-weight="bold" fill="#b5f4cb" letter-spacing="2.1">KNOWN · OUTER SIZE</text>
+      <text x="54" y="237" font-size="31" fill="#fffdf5">30 × 12 × 11 cm</text>
+      <circle cx="18" cy="323" r="18" fill="#ffc293"/>
+      <text x="18" y="331" font-size="24" font-weight="bold" text-anchor="middle" fill="#45362d">?</text>
+      <text x="54" y="311" font-size="15" font-weight="bold" fill="#ffc293" letter-spacing="2.1">NOT VERIFIED · INNER FIT</text>
+      <text x="54" y="348" font-size="28" fill="#fffdf5">Fits a 30 cm power strip</text>
+    </g>
+  </g>
+</svg>
