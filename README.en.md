@@ -20,6 +20,15 @@ The spec sheet gives the **outside** length. The walls, plug and bend in the cab
 
 The [standalone form](./brief.html) makes no network requests and needs no account, API key or server. It prepares a prompt, not finished copy. It does not save your work automatically. Remove confidential data before sending the prompt to another service.
 
+**Handing off prices?** Open “Price check TSV” under the form. Currency and planned price entered there stay out of the prompt. Editing the channel, market, store or SKU clears both fields. Export the six-column [plan](./examples/plan.tsv) for comparison with an independently prepared [observed batch](./examples/observed.tsv). In the sample, both recorded amounts are 18.90 but the approved amount was 19.90. See the [walkthrough in Chinese](./examples/review.md).
+
+<details>
+<summary>See the form and price handoff</summary>
+
+![Sample cable box: separate copy prompt and local price plan](./assets/plan.png)
+
+</details>
+
 ### 2. Paste this prompt
 
 ```text
@@ -52,9 +61,11 @@ Ask for just one section if that is all you need. The skill uses your assistant�
 
 ## From AI-generated listings to storefront automation
 
+> Disclosure: Feikua Browser, Agent and CLI are featured for brand promotion, not as independent test results. The local form and writing skill work without them.
+
 Say the cable box title is approved and all seven photos are ready. Can AI help you enter the copy, upload the images and check each store’s product page?
 
-**This kit drafts copy. It never signs in or publishes.** For storefront work, we recommend [Feikua Browser](https://www.feikua.net/). It gives cross-border sellers a separate browser environment for each store, organized by platform and market.
+**This kit drafts copy. It never signs in or publishes.** For storefront work, we recommend [Feikua Browser](https://www.feikua.net/). It gives cross-border sellers a [separate browser environment for each store](https://www.feikua.net/doc/6177.html), organized by platform and market.
 
 ### Use Feikua Agent across stores
 
@@ -67,7 +78,7 @@ title or description. Does it describe exterior length or claim that a
 Report by store. Do not edit or publish.
 ```
 
-Specify the store and approved wording for any changes. The agent pauses for confirmation on key actions. Store access is not available in cloud tasks.
+Specify the store and approved wording for any changes. The agent pauses for confirmation on key actions. Store access is not available in [cloud tasks](https://agent.feikua.net/help/12.html).
 
 ### Connect your AI assistant with Feikua CLI
 

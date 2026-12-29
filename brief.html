@@ -29,6 +29,9 @@ button:hover:enabled{background:#ddf8ea;color:#103a3a}button:disabled{opacity:.4
 .output p{color:#bfd9d1;font-size:.85rem}.output .tag{color:var(--accent)}
 #preview{flex:1;min-height:23rem;margin:0;resize:none;padding:1rem;background:#092f2f;color:#edf6ef;border-color:#366160;line-height:1.65;font-size:.92rem;overflow-wrap:anywhere}
 #status{min-height:1.5rem;color:var(--accent)}footer{padding-top:1rem;color:#4f6762;font-size:.82rem}
+.plan{margin-top:1rem;padding:1rem 1.4rem;background:#fffefa;border:1px solid #dae4dc;border-radius:14px}
+summary{font-weight:700;cursor:pointer}.plan p{margin:.6rem 0;overflow-wrap:anywhere}.plan label{flex:1 1 140px}
+#planStatus{font-size:.85rem;color:#275c51}.plan button{align-self:flex-end;margin-bottom:2px}
 @media(max-width:790px){body{padding:1.2rem .9rem}main{grid-template-columns:1fr}section{padding:1.1rem}}
 @media(max-width:420px){form{grid-template-columns:1fr}}
 </style>
@@ -61,6 +64,16 @@ button:hover:enabled{background:#ddf8ea;color:#103a3a}button:disabled{opacity:.4
   <p id="status" role="status"></p>
 </section>
 </main>
+<details class="plan" id="planBlock">
+  <summary>可选：导出核价计划 · Price check TSV</summary>
+  <p>平台、站点、店铺别名和 SKU 取自上方。此处的币种和计划价只进 TSV，不写入 AI 指令。修改前四项会清空价格。<br>Local export only. The two fields below are not added to your AI prompt.</p>
+  <div class="row">
+    <label>币种 · Currency<input id="currency" placeholder="USD" autocomplete="off"></label>
+    <label>计划价 · Planned price<input id="price" inputmode="decimal" placeholder="19.90" autocomplete="off"></label>
+    <button id="planSave" type="button" disabled>下载计划 · Save TSV</button>
+  </div>
+  <p role="status" id="planStatus"></p>
+</details>
 <footer>离线可用，不上传、不自动保存。关闭前请自行保存。 · No network requests, no autosave. Review the prompt before sharing.</footer>
 <noscript>请开启 JavaScript 或使用 README 中的纯文本模板。 / Enable JavaScript or use the README template.</noscript>
 <script>
@@ -87,7 +100,40 @@ ${JSON.stringify(brief, null, 2)}
 5. End with a pre-publication checklist: store, market, SKU, chosen title, asset version, reviewer and category checks. Do not upload or publish.`;
 }
 function readFields(){return Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,value.trim()]));}
+// Separate from the AI prompt and form: send no prices to the copywriter by default.
+const currency=byId('currency'), price=byId('price'), planSave=byId('planSave');
+const keys=['channel','market','store','sku'];
+function planText(){
+  const data=readFields();
+  const ids=keys.map(k=>data[k]);
+  const code=currency.value.trim(), amount=price.value.trim();
+  if(!ids.every(id=>/^[\p{L}\p{N}][\p{L}\p{N} ._-]{0,39}$/u.test(id))) {
+    throw Error('平台、站点、店铺、SKU 须为 1–40 字代号，文字或数字开头，可含空格、点、- 和 _。 / Check the four identifiers.');
+  }
+  if(!/^[A-Z]{3}$/.test(code)) throw Error('币种填三个大写字母。 / Use three uppercase currency letters.');
+  if(!/^(0|[1-9]\d{0,9})(\.\d{1,4})?$/.test(amount)) throw Error('计划价需为非负数，整数最多十位、小数最多四位。 / Enter a non-negative decimal price.');
+  return '平台\t站点\t店铺\tSKU\t币种\t计划价\n'+[...ids,code,amount].join('\t')+'\n';
+}
+function updatePlan(){
+  try {
+    const line=planText().split('\n')[1].split('\t').join(' / ');
+    byId('planStatus').textContent='仅供核对 · Review: '+line;
+    planSave.disabled=false;
+  } catch(e) {
+    planSave.disabled=true;
+    byId('planStatus').textContent=e.message;
+  }
+}
+function saveFile(data,name,mime){
+  const url=URL.createObjectURL(new Blob([data],{type:mime+';charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+planSave.onclick=()=>{updatePlan();if(!planSave.disabled) saveFile(planText(),'listing-plan.tsv','text/tab-separated-values');};
+currency.oninput=price.oninput=updatePlan;
 function update(){
+  updatePlan();
   const data = readFields();
   const missing = ['product','channel','market','locale','facts'].filter(key=>!data[key]);
   preview.value = missing.length ? '' : buildPrompt(data);
@@ -96,12 +142,17 @@ function update(){
   statusLine.textContent = missing.length ? `还需填写 ${missing.length} 项 · ${missing.length} required` : '已生成指令，未发送 · Ready to copy';
 }
 function replaceData(data){
-  if (Object.values(readFields()).some(Boolean) && !confirm('替换当前资料？未保存的内容会丢失。 / Replace the current brief?')) return;
+  if ((Object.values(readFields()).some(Boolean) || currency.value || price.value) && !confirm('替换当前资料？未保存的内容会丢失。 / Replace the current brief?')) return;
   form.reset();
+  currency.value=data===sample?'USD':'';
+  price.value=data===sample?'19.90':'';
   for(const [key,value] of Object.entries(data)) form.elements.namedItem(key).value = value;
   update();
 }
-form.addEventListener('input',update);
+form.addEventListener('input',event=>{
+  if(keys.includes(event.target.name)){currency.value='';price.value='';}
+  update();
+});
 form.addEventListener('submit',event=>event.preventDefault());
 byId('sample').onclick=()=>replaceData(sample);
 byId('clear').onclick=()=>replaceData({});
@@ -110,10 +161,7 @@ byId('copy').onclick=async()=>{
   catch {preview.focus();preview.select();statusLine.textContent='已选中指令，请按 Ctrl+C 或 ⌘C · Copy the selection manually.';}
 };
 byId('save').onclick=()=>{
-  const url=URL.createObjectURL(new Blob([preview.value],{type:'text/plain;charset=utf-8'}));
-  const link=document.createElement('a');
-  link.href=url;link.download='listing-brief.txt';document.body.appendChild(link);link.click();link.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  saveFile(preview.value,'listing-brief.txt','text/plain');
   statusLine.textContent='已请求下载 · Download requested';
 };
 update();

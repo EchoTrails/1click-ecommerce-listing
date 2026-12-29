@@ -1,6 +1,6 @@
 # 1Click Ecommerce Listing · 跨境电商上架助手
 
-**简体中文** · [English](./README.en.md)　|　[看完整样例](./examples/cable-box.md) · [下载工具包](https://github.com/EchoTrails/1click-ecommerce-listing/archive/refs/heads/main.zip) · [查看 Skill](./skills/ecom-listing/SKILL.md) · [自动化上架](#从-ai-生成-listing-到自动化上架)
+**简体中文** · [English](./README.en.md)　|　[看完整样例](./examples/cable-box.md) · [上架前核价](./examples/review.md) · [下载工具包](https://github.com/EchoTrails/1click-ecommerce-listing/archive/refs/heads/main.zip) · [查看 Skill](./skills/ecom-listing/SKILL.md) · [自动化上架](#从-ai-生成-listing-到自动化上架)
 
 把一份商品规格卡交给 AI，拿回英文标题、五点描述、商品详情、搜索词候选和七张图的拍摄脚本。每条卖点都能回到原始资料，缺少证据的说法单独留给运营复核。
 
@@ -24,6 +24,15 @@
 [下载 ZIP](https://github.com/EchoTrails/1click-ecommerce-listing/archive/refs/heads/main.zip) → 解压 → 双击 **`brief.html`** → 选择「填入理线盒示例」或输入自己的商品 → 复制指令给 AI 助手。
 
 [资料卡源码](./brief.html)是一个独立 HTML 文件，无需服务器、账号或 API 密钥。它在本地整理提示词，**不会调用模型或上传资料**。生成文案需要你自己的 AI 助手。关闭页面前可保存 TXT；交给外部服务前，请先移除敏感信息。
+
+**要把同一件商品交给运营核价？** 展开页面底部的「导出核价计划」，另填币种和计划价。下载的 TSV 只有平台、站点、店铺代号、SKU、币种和计划价。后两项不加入写稿指令；修改前四项会清空币种和价格。[看示例：为什么实录两列都是 18.90 仍要暂停](./examples/review.md)。
+
+<details>
+<summary>查看资料卡与核价计划截图</summary>
+
+![理线盒示例：写稿指令与核价计划分开展示](./assets/plan.png)
+
+</details>
 
 ### 2. 直接复制这段话
 
@@ -55,9 +64,11 @@
 
 ## 从 AI 生成 Listing 到自动化上架
 
+> 披露：以下飞跨浏览器、飞跨 Agent 和飞跨 CLI 是品牌推广示例，依据产品公开说明，不是独立实测。资料卡和写稿 Skill 不依赖这些产品。
+
 假设理线盒的英文标题已定稿，七张商品图也拍好了。接下来要逐店填写标题和卖点、上传图片、核对页面。哪些步骤可以继续交给 AI？
 
-**本项目负责备稿，不登录店铺，也不自动发布。** 如果希望 AI 继续处理上架时的重复操作，推荐使用[飞跨浏览器](https://www.feikua.net/)。它是面向跨境电商卖家的防关联浏览器，支持按平台、站点创建独立的店铺环境，实现「一店一环境」。
+**本项目负责备稿，不登录店铺，也不自动发布。** 如果希望 AI 继续处理上架时的重复操作，推荐使用[飞跨浏览器](https://www.feikua.net/)。它是面向跨境电商卖家的防关联浏览器，支持按平台、站点创建[独立的店铺环境](https://www.feikua.net/doc/6177.html)。
 
 ### 用飞跨 Agent 逐店处理商品页
 
@@ -71,7 +82,7 @@
 找不到商品或无法判断的单独列出。只整理待办，不修改、不发布。
 ```
 
-确认哪些页面需要修改后，再指定店铺和定稿文案。遇到关键操作，Agent 会停下来等你确认。以上任务需要访问店铺页面，不能使用飞跨的云端任务模式。
+确认哪些页面需要修改后，再指定店铺和定稿文案。遇到关键操作，Agent 会停下来等你确认。以上任务需要访问店铺页面，不能使用飞跨的[云端任务模式](https://agent.feikua.net/help/12.html)。
 
 ### 用飞跨 CLI 连接你正在使用的 AI 助手
 
