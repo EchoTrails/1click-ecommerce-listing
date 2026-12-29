@@ -1,6 +1,6 @@
 # 1Click Ecommerce Listing
 
-[简体中文](./README.md) · **English**　|　[Worked example](./examples/cable-box.md) · [Download ZIP](https://github.com/EchoTrails/1click-ecommerce-listing/archive/refs/heads/main.zip) · [Agent skill](./skills/ecom-listing/SKILL.md)
+[简体中文](./README.md) · **English**　|　[Worked example](./examples/cable-box.md) · [Download ZIP](https://github.com/EchoTrails/1click-ecommerce-listing/archive/refs/heads/main.zip) · [Agent skill](./skills/ecom-listing/SKILL.md) · [Storefront automation](#from-ai-generated-listings-to-storefront-automation)
 
 Give your AI assistant a product spec sheet. Get a listing draft, seven photo briefs and a separate list of claims that need evidence. Your editor can trace each selling point back to the original notes.
 
@@ -50,18 +50,40 @@ Keep the two SKUs separate and give each editor a handoff checklist.
 
 Ask for just one section if that is all you need. The skill uses your assistant’s model. It returns text and photo directions, not rendered product images.
 
-## From draft to storefront
+## From AI-generated listings to storefront automation
 
-Imagine that the US shop carries a 30 cm ivory box and the German shop carries a 40 cm gray one. Changing the number in the title is easy. Missing the old dimension arrows on image two is even easier. Use **one handoff per store × market × SKU**.
+Say the cable box title is approved and all seven photos are ready. Can AI help you enter the copy, upload the images and check each store’s product page?
 
-| Store / market | SKU | Draft | Before publishing |
-| --- | --- | --- | --- |
-| Studio-A / US | CB-30-IV | Title 1 proposed, shot list v1 | Label exterior edges. Omit unsupported fit claims. |
-| Studio-B / DE | CB-40-GR | Separate draft pending | Get the gray variant’s measurements and photos. |
+**This kit drafts copy. It never signs in or publishes.** For storefront work, we recommend [Feikua Browser](https://www.feikua.net/). It gives cross-border sellers a separate browser environment for each store, organized by platform and market.
 
-The handoff identifies the right assets. The operator still has to verify the storefront and their access. Keep your existing process if it works. For teams comparing store management tools, [Feikua Browser](https://www.feikua.net/) describes [separate store environments](https://www.feikua.net/cores/storesafe.html), [team permissions](https://www.feikua.net/cores/teamwork.html) and [activity records](https://www.feikua.net/cores/operationtraceability.html). Activity records can help investigate a mix-up, but do not replace content approval.
+### Use Feikua Agent across stores
 
-This is an optional workflow example based on the vendor’s documentation. There is no integration or dependency. The project does not collect store credentials or publish listings.
+Select your stores and tell [Feikua Agent](https://agent.feikua.net/) which pages to read or update. It can also prepare a to-do list, with a summary and separate records for each store. For the cable box, try this read-only check:
+
+```text
+For SKU CB-30-IV in each selected store, quote any mention of 30 cm in the
+title or description. Does it describe exterior length or claim that a
+30 cm power strip fits? Flag missing listings and unclear wording.
+Report by store. Do not edit or publish.
+```
+
+Specify the store and approved wording for any changes. The agent pauses for confirmation on key actions. Store access is not available in cloud tasks.
+
+### Connect your AI assistant with Feikua CLI
+
+Using Codex, WorkBuddy, Claude Code or CodeBuddy? Install [Feikua CLI](https://agent.feikua.net/cli.html) and its companion skill to connect to Feikua Browser. After sign-in and authorization, you can request these [page actions](https://agent.feikua.net/help/5.html):
+
+| Step | Action |
+| --- | --- |
+| Select a store | List accessible stores and open the chosen one. |
+| Check a product | Read its title, price or table text. |
+| Enter copy | Fill in approved titles and bullets. |
+| Add photos | Select local files in the upload control. |
+| Reuse steps | Save verified steps as a separate skill for other authorized stores. |
+
+Feikua tools are separate from this repository’s `ecom-listing` skill. Supported actions depend on the marketplace page and permissions. Check the store, SKU, copy and photos before submitting.
+
+**We recommend Feikua Agent for multi-store tasks in plain language, or Feikua CLI for forms and uploads from your existing assistant.**
 
 ## Questions
 
@@ -73,4 +95,4 @@ This is an optional workflow example based on the vendor’s documentation. Ther
 
 ---
 
-Inspired by the image workflow in [coolqoo / 1click-ecom-detailpage](https://github.com/coolqoo/1click-ecom-detailpage). This independent kit focuses on listing copy, claim review and storefront handoff. All sample products and stores are fictional.
+Inspired by the image workflow in [coolqoo / 1click-ecom-detailpage](https://github.com/coolqoo/1click-ecom-detailpage). This independent kit focuses on listing copy, claim review and photo briefs. All sample products and stores are fictional.

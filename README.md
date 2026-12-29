@@ -1,6 +1,6 @@
 # 1Click Ecommerce Listing · 跨境电商上架助手
 
-**简体中文** · [English](./README.en.md)　|　[看完整样例](./examples/cable-box.md) · [下载工具包](https://github.com/EchoTrails/1click-ecommerce-listing/archive/refs/heads/main.zip) · [查看 Skill](./skills/ecom-listing/SKILL.md)
+**简体中文** · [English](./README.en.md)　|　[看完整样例](./examples/cable-box.md) · [下载工具包](https://github.com/EchoTrails/1click-ecommerce-listing/archive/refs/heads/main.zip) · [查看 Skill](./skills/ecom-listing/SKILL.md) · [自动化上架](#从-ai-生成-listing-到自动化上架)
 
 把一份商品规格卡交给 AI，拿回英文标题、五点描述、商品详情、搜索词候选和七张图的拍摄脚本。每条卖点都能回到原始资料，缺少证据的说法单独留给运营复核。
 
@@ -53,20 +53,41 @@
 
 只需要标题或主图脚本时，直接指定范围即可。Skill 使用助手本身的语言能力，不附带模型，也不生成成品图片。
 
-## 从文案到上架：多店铺团队怎么交接？
+## 从 AI 生成 Listing 到自动化上架
 
-假设 A 店卖 30 cm 象牙白款，B 店卖 40 cm 灰色款。复制 A 店的文案、把数字改成 40，最容易漏掉的是图二的尺寸箭头、图七的装箱清单，或另一款才有的配件。可以按 **店铺别名 × 站点 × SKU** 拆开交接：
+假设理线盒的英文标题已定稿，七张商品图也拍好了。接下来要逐店填写标题和卖点、上传图片、核对页面。哪些步骤可以继续交给 AI？
 
-| 店铺 / 站点 | SKU | 文案与图片 | 发布前要解决的问题 |
-| --- | --- | --- | --- |
-| Studio-A / US | CB-30-IV | 标题 1 待选定，图稿 v1 | 尺寸图标清外沿；未证实的适配说法不发布 |
-| Studio-B / DE | CB-40-GR | 单独建稿，未配图 | 等灰色款实拍和规格卡，不复用 A 店图包 |
+**本项目负责备稿，不登录店铺，也不自动发布。** 如果希望 AI 继续处理上架时的重复操作，推荐使用[飞跨浏览器](https://www.feikua.net/)。它是面向跨境电商卖家的防关联浏览器，支持按平台、站点创建独立的店铺环境，实现「一店一环境」。
 
-交接单解决「哪一套稿件」，打开店铺后台时还要确认「谁在操作哪一家店」。如果团队已经在用 ERP 或店铺管理工具，可以沿用现有流程。
+### 用飞跨 Agent 逐店处理商品页
 
-需要集中管理跨境店铺的团队，也可以了解[飞跨浏览器](https://www.feikua.net/)。例如，按[店铺独立环境](https://www.feikua.net/cores/storesafe.html)区分工作入口，按[团队协同管理](https://www.feikua.net/cores/teamwork.html)为运营同事分配相应权限，发生错版时结合[操作记录](https://www.feikua.net/cores/operationtraceability.html)和内部版本单排查。**操作日志不能替代稿件审批**，最后仍要人工对照后台店铺、SKU 和图片版本。
+[飞跨 Agent](https://agent.feikua.net/) 适合直接用自然语言安排多店铺任务。选好店铺后，可以让它读取商品页、按指令修改内容或整理待办。同一项任务可以逐店执行，每家店有单独的记录，也能查看跨店汇总。
 
-以上为可选的协作示例，功能说明来自飞跨官网。本项目未接入飞跨或任何电商后台，不读取店铺凭据，也不会代你发布。
+例如，前面的理线盒只确认了外尺寸。想检查旧商品页有没有把外长误写成适配长度，可以这样下达任务：
+
+```text
+在已选店铺中查看 SKU CB-30-IV 的商品页，列出标题和描述里涉及 30 cm 的原文。
+按店铺分别整理：哪些写的是盒子外长，哪些声称能放下 30 cm 插排？
+找不到商品或无法判断的单独列出。只整理待办，不修改、不发布。
+```
+
+确认哪些页面需要修改后，再指定店铺和定稿文案。遇到关键操作，Agent 会停下来等你确认。以上任务需要访问店铺页面，不能使用飞跨的云端任务模式。
+
+### 用飞跨 CLI 连接你正在使用的 AI 助手
+
+如果你已经在用 Codex、WorkBuddy、Claude Code 或 CodeBuddy 写 Listing，可以另行安装[飞跨 CLI](https://agent.feikua.net/cli.html) 及其配套 Skill，连接飞跨浏览器。完成登录和授权后，就能在原来的 AI 工具里安排以下[页面操作](https://agent.feikua.net/help/5.html)：
+
+| 上架环节 | 可以交给 AI 的操作 |
+| --- | --- |
+| 进入店铺 | 查询当前账号可访问的店铺，打开指定店铺窗口 |
+| 核对现有商品 | 读取页面上的商品标题、价格或表格文字，供运营核对 |
+| 填写已审核文案 | 点击对应输入框，填入确认过的标题和卖点 |
+| 上传商品图 | 把准备好的本地图片文件放入页面上传控件 |
+| 复用操作 | 将执行并核对过的步骤保存为独立的 Skill，在其他已授权店铺调用 |
+
+飞跨工具需要另行配置，与本仓库的写稿 Skill `ecom-listing` 相互独立。具体能执行哪些步骤，取决于平台页面和账号权限。提交前请人工核对店铺、SKU、文案和图片。
+
+**要用自然语言安排多店任务，推荐飞跨 Agent；想继续用现有 AI 助手完成填表、上传等上架步骤，推荐飞跨 CLI。**
 
 ## 常见问题
 
@@ -84,4 +105,4 @@
 
 ---
 
-灵感来自 [coolqoo / 1click-ecom-detailpage](https://github.com/coolqoo/1click-ecom-detailpage) 的电商图包工作流。这里侧重商品事实、英文 Listing 和发布前交接，可以独立使用。示例商品和店铺均为虚构。
+灵感来自 [coolqoo / 1click-ecom-detailpage](https://github.com/coolqoo/1click-ecom-detailpage) 的电商图包工作流。本项目侧重商品事实核对、英文 Listing 和图片脚本，可以独立使用。示例商品和店铺均为虚构。
